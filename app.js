@@ -105,7 +105,7 @@ async function load(body = { action: 'view' }, button) {
       screen('pair');
       if (!document.hidden) timer = setTimeout(load, 5000);
     } else if (!loadedAt) {
-      $('pair-text').textContent = 'Couldn’t connect. Check your internet and try again.';
+      $('pair-text').textContent = 'Couldn’t load your numbers. Try again in a minute.';
       $('code').hidden = true;
       screen('pair');
     } else notice(body.action === 'view' ? 'Couldn’t load the latest numbers. Check your connection and refresh.' : 'That may not have saved. Refresh to check.');
