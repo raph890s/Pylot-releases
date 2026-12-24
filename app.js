@@ -48,6 +48,30 @@ function action(label, name, body) {
   return b;
 }
 
+const SVG = 'http://www.w3.org/2000/svg';
+function svg(tag, attrs) {
+  const e = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+}
+const names = new Intl.DisplayNames(['en'], { type: 'region' });
+function map(u) {
+  const card = el('div', 'card', el('h2', '', 'Where they are'));
+  if (!u.places) { card.append(el('p', 'small muted', 'Couldn’t work out the countries this time. Refresh to try again.')); return card; }
+  const W = window.WORLD, on = new Set(u.places.map((p) => p.code)), most = Math.max(1, ...u.places.map((p) => p.users));
+  const said = u.places.map((p) => `${names.of(p.code)} ${p.users}`).join(', ') || 'no countries yet';
+  if (W) {
+    const s = svg('svg', { class: 'map', viewBox: `42 0 310 ${W.h}`, role: 'img', 'aria-label': `World map of users: ${said}` });
+    W.shapes.forEach(([code, d]) => s.append(svg('path', on.has(code) ? { d, class: 'on' } : { d })));
+    u.places.forEach((p) => { const at = W.dots[p.code]; if (at) s.append(svg('circle', { cx: Math.min(344, Math.max(50, at[0])), cy: at[1], r: (5 + 5 * Math.sqrt(p.users / most) * (most > 1 ? 1 : 0)).toFixed(1) })); });
+    card.append(s);
+  }
+  const lines = u.places.map((p) => el('li', '', el('div', '', names.of(p.code)), el('div', 'end', many(p.users, 'user'))));
+  if (u.unplaced) lines.push(el('li', 'muted', el('div', '', 'Unknown'), el('div', 'end', many(u.unplaced, 'user'))));
+  card.append(el('ul', '', ...lines), el('p', 'small muted', 'Country of each person’s latest sign-in. A VPN shows the VPN’s country.'));
+  return card;
+}
+
 function draw(d) {
   const r = d.referrals, v = d.revenue, u = d.users;
   $('referrals').replaceChildren(
@@ -74,6 +98,7 @@ function draw(d) {
   );
   $('users').replaceChildren(
     grid(stat('Total users', u.total), stat('Used it in a lesson', u.tried), stat('Active, last 7 days', u.active), stat('On a free trial', u.trials)),
+    ...(u.places === undefined ? [] : [map(u)]),
     list('Everyone on Pylot', u.list.map((x) => row(x.person,
       [x.email, `joined ${day(x.joined_on)}`, x.last_lesson ? `last lesson ${day(x.last_lesson)}` : 'no lesson yet', x.trial_ends ? `trial ends ${day(x.trial_ends)}` : null, x.invited_by ? `invited by ${x.invited_by}` : null].filter(Boolean).join(' · '),
       el('div', '', x.plan), el('div', 'small muted', many(x.lessons, 'lesson')), el('div', 'small muted', many(x.questions, 'question')))), 'Nobody yet.'),
