@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pylot HQ</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://svnfgvmmkishkryxtkfx.supabase.co; base-uri 'none'; form-action 'self'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pylot HQ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#16181C">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="gate" id="install" hidden>
+  <div>
+    <img src="icon-192.png" alt="" width="72" height="72">
+    <h1>Pylot HQ</h1>
+    <p>Tap Share, then <b>Add to Home Screen</b>, and open it from the icon.</p>
+  </div>
+</main>
+<main class="gate" id="pair" hidden>
+  <div>
+    <img src="icon-192.png" alt="" width="72" height="72">
+    <h1>Pylot HQ</h1>
+    <p id="pair-text"></p>
+    <p id="code" hidden></p>
+    <button class="primary" id="again" type="button">Check again</button>
+  </div>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <h1 id="title">Referrals</h1>
+    <button class="plain" id="refresh" type="button">Refresh</button>
+  </header>
+  <p class="notice" id="notice" role="status" hidden></p>
+  <main>
+    <section id="referrals"></section>
+    <section id="revenue" hidden></section>
+    <section id="users" hidden></section>
+    <footer id="updated"></footer>
+  </main>
+  <nav aria-label="Pages">
+    <button type="button" data-page="referrals" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M18.5 8v6M15.5 11h6"/></svg>Referrals</button>
+    <button type="button" data-page="revenue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>Revenue</button>
+    <button type="button" data-page="users"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14c2.1.9 3.5 3 3.5 6"/></svg>Users</button>
+  </nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
